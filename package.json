@@ -1,0 +1,60 @@
+{
+  "name": "wp-theme-picker",
+  "version": "1.0.0",
+  "description": "MCP server for Claude Desktop - Browse WordPress themes and match to shadcn/ui color specs",
+  "main": "mcp-server.ts",
+  "type": "module",
+  "bin": {
+    "wp-theme-picker": "./dist/cli.js",
+    "wp-theme-picker-mcp": "./dist/mcp-server.js"
+  },
+  "scripts": {
+    "start": "tsx cli.ts",
+    "build": "tsc",
+    "mcp": "tsx mcp-server.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "wordpress",
+    "theme",
+    "picker",
+    "shadcn",
+    "mcp",
+    "claude",
+    "claude-desktop",
+    "model-context-protocol"
+  ],
+  "author": "Todd Merrill <todd@silverbackcto.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toddamerrill/theme-picker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/toddamerrill/theme-picker/issues"
+  },
+  "homepage": "https://github.com/toddamerrill/theme-picker#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.78.0",
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "axios": "^1.13.5",
+    "chalk": "^5.6.2",
+    "cheerio": "^1.2.0",
+    "fs-extra": "^11.3.3",
+    "inquirer": "^13.3.0",
+    "node-fetch": "^3.3.2",
+    "ora": "^9.3.0",
+    "sharp": "^0.34.5",
+    "tsx": "^4.21.0",
+    "website-scraper": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/cheerio": "^0.22.35",
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^25.3.0",
+    "typescript": "^5.9.3"
+  }
+}
