@@ -107,12 +107,30 @@ ${getPromptTemplate(theme, layoutType, suggestedComponents)}
 
 ---
 
+## Visual Style Guide
+
+### Recommended Unsplash Search Terms
+${getUnsplashTermsForSpec(theme)}
+
+### Hero Section Style
+${getHeroStyleForSpec(theme)}
+
+### Background Techniques
+- **Hero**: Full-bleed image with gradient overlay (\`bg-gradient-to-b from-black/60\`)
+- **Sections**: Alternate between white, light gray (\`bg-gray-50\`), and accent backgrounds
+- **Cards**: White with subtle shadows (\`shadow-md hover:shadow-lg\`)
+- **CTA**: Bold gradient or dark background for contrast
+
+---
+
 ## Post-Conversion Checklist
 
+- [ ] Hero has full-width background image with overlay
+- [ ] At least 3-5 real Unsplash images included
 - [ ] Review generated component structure
 - [ ] Add real content to \`/data/content.ts\`
-- [ ] Replace placeholder images in \`/public\`
 - [ ] Test responsive breakpoints (mobile, tablet, desktop)
+- [ ] Verify gradient overlays for text readability
 - [ ] Run Lighthouse audit for performance
 - [ ] Add analytics and tracking
 - [ ] Configure deployment (Vercel, Netlify, etc.)
@@ -219,6 +237,64 @@ function shadcnToColorRec(theme: ShadcnTheme): ColorRecommendation {
   --radius: ${theme.radius};
 }`
   };
+}
+
+function getUnsplashTermsForSpec(theme: WPTheme): string {
+  const tags = Object.keys(theme.tags || {});
+  const terms: string[] = [];
+
+  if (tags.includes('business') || tags.includes('corporate')) {
+    terms.push('modern office', 'business team', 'startup workspace');
+  }
+  if (tags.includes('portfolio') || tags.includes('photography')) {
+    terms.push('creative workspace', 'design studio', 'artistic');
+  }
+  if (tags.includes('e-commerce') || tags.includes('shop')) {
+    terms.push('product photography', 'retail store', 'luxury items');
+  }
+  if (tags.includes('food-and-drink')) {
+    terms.push('restaurant interior', 'food photography', 'dining');
+  }
+  if (tags.includes('travel')) {
+    terms.push('travel landscape', 'adventure', 'destination');
+  }
+  if (tags.includes('fitness') || tags.includes('health')) {
+    terms.push('fitness gym', 'healthy lifestyle', 'wellness');
+  }
+  if (tags.includes('technology')) {
+    terms.push('technology abstract', 'modern tech', 'innovation');
+  }
+  if (tags.includes('nature')) {
+    terms.push('nature landscape', 'forest', 'mountains');
+  }
+  if (tags.includes('real-estate')) {
+    terms.push('modern house', 'luxury interior', 'architecture');
+  }
+
+  if (terms.length === 0) {
+    terms.push('modern workspace', 'professional team', 'abstract background');
+  }
+
+  return terms.slice(0, 4).map(t => `- "${t}"`).join('\n');
+}
+
+function getHeroStyleForSpec(theme: WPTheme): string {
+  const tags = Object.keys(theme.tags || {});
+
+  if (tags.includes('dark')) {
+    return `Dark, dramatic style with high-contrast white text on moody background image`;
+  }
+  if (tags.includes('minimal')) {
+    return `Clean, minimal with lots of whitespace - subtle gradient or solid background`;
+  }
+  if (tags.includes('photography') || tags.includes('portfolio')) {
+    return `Full-screen dramatic photography with text overlay`;
+  }
+  if (tags.includes('business') || tags.includes('corporate')) {
+    return `Professional with business/office imagery and blue-tinted overlay`;
+  }
+
+  return `Full-width background image with gradient overlay for text readability`;
 }
 
 function recommendColors(theme: WPTheme): ColorRecommendation {
