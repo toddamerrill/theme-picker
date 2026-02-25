@@ -24,7 +24,6 @@ const EXPORTS_BASE = path.join(process.cwd(), 'exports');
 function printBanner() {
   console.log('\n' + chalk.bgBlue.white.bold('                                          '));
   console.log(chalk.bgBlue.white.bold('   🎨  WP Theme → Native App Converter     '));
-  console.log(chalk.bgBlue.white.bold('   Silverback CTO · Velocity Process       '));
   console.log(chalk.bgBlue.white.bold('                                          ') + '\n');
 }
 
